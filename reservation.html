@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Réserver — Cavally</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#fbf7f0;color:#1f2a2a;font-family:Georgia,"Times New Roman",serif;line-height:1.55;-webkit-text-size-adjust:100%;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3,p{margin:0}.sans,button,input,select,textarea,nav,small,.pr{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:20;background:#fbf7f0;border-bottom:1px solid #e8e0d2;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;padding-top:calc(12px + env(safe-area-inset-top,0))}
+.logo{font-size:1.4rem;font-weight:700;color:#0f6b6b;text-decoration:none;letter-spacing:.5px}
+nav{display:flex;gap:12px;font-size:.86rem}nav a{color:#1f2a2a;text-decoration:none;padding:4px 0;border-bottom:2px solid transparent}nav a.act{color:#0f6b6b;font-weight:700;border-color:#d99a2b}
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#e0a93d,#0f6b6b);display:grid;place-items:center}.ph span{font-size:2.2rem}.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero{position:relative;min-height:82vh;display:flex;align-items:flex-end;color:#fff}.hero .ph{position:absolute;inset:0}.hero .ph span{font-size:7rem;opacity:.35}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.15),rgba(0,0,0,.72))}
+.hero .in{position:relative;z-index:2;padding:26px 20px 40px;max-width:760px;margin:0 auto;width:100%}
+.hero small{letter-spacing:3px;text-transform:uppercase;opacity:.9}.hero h1{font-size:3rem;margin:8px 0}.hero p{opacity:.95;margin-bottom:20px;font-size:1.1rem}
+.cap{font-size:.8rem;opacity:.8;margin-bottom:4px;font-family:system-ui,sans-serif}
+.btn{display:inline-block;border:0;border-radius:999px;padding:13px 22px;font-size:1rem;font-weight:600;cursor:pointer;text-decoration:none;background:#d99a2b;color:#1b1405;margin:0 6px 8px 0}.btn.alt{background:transparent;border:2px solid #fff;color:#fff}.btn.green{background:#0f6b6b;color:#fff}.btn.wa{background:#25d366;color:#06240f}
+.strip{background:#0f6b6b;color:#fff;text-align:center;padding:12px 16px;font-size:.92rem;font-family:system-ui,sans-serif}
+section{padding:38px 18px;max-width:820px;margin:0 auto}h2{font-size:1.9rem;color:#0f6b6b;margin-bottom:6px}.sub{color:#5d6b6b;margin-bottom:20px}
+.grid4{display:grid;grid-template-columns:1fr 1fr;gap:12px}.tile{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:1;display:block;color:#fff;text-decoration:none}.tile .ph{position:absolute;inset:0}.tile .ph span{font-size:3.4rem;opacity:.5}
+.tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(0,0,0,.72))}.tile div.t{position:absolute;left:12px;right:12px;bottom:12px;z-index:2;font-size:1.05rem;font-weight:700}.tile small{display:block;font-weight:400;opacity:.9;font-size:.78rem}
+.banner{position:relative;color:#fff;margin:10px 0}.banner .ph{position:absolute;inset:0}.banner::after{content:"";position:absolute;inset:0;background:rgba(7,40,40,.68)}.banner .in{position:relative;z-index:2;padding:48px 20px;max-width:760px;margin:0 auto}.banner h2{color:#fff}.banner p{margin:8px 0 18px;opacity:.95}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.card{background:#fff;border:1px solid #e8e0d2;border-radius:16px;overflow:hidden}.card .ph{height:150px}.card .b{padding:12px 14px}.card h3{font-size:1.05rem}.card p{color:#5d6b6b;font-size:.9rem}
+.chips{position:sticky;top:58px;z-index:15;background:#fbf7f0;display:flex;gap:8px;overflow-x:auto;padding:10px 14px;border-bottom:1px solid #e8e0d2;margin:0 auto}
+.chips a{flex:none;border:1px solid #e8e0d2;background:#fff;color:#1f2a2a;border-radius:999px;padding:8px 14px;font-size:.88rem;text-decoration:none;font-family:system-ui,sans-serif}
+.cat{scroll-margin-top:120px;padding-bottom:6px}.cat h2 span{margin-right:6px}
+.item{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid #e8e0d2;border-radius:16px;padding:10px;margin-bottom:10px}.th{flex:none;width:84px;height:84px;border-radius:12px}
+.info{flex:1;min-width:0}.info h3{font-size:1.02rem}.info small{background:#f3e7cf;border-radius:999px;padding:1px 8px;font-size:.7rem;margin-left:4px;white-space:nowrap}.info p{color:#5d6b6b;font-size:.86rem;line-height:1.35;margin:2px 0}.pr{color:#0f6b6b;font-weight:700;font-size:.95rem}
+.ml{list-style:none;margin:0;padding:0}.mi{display:flex;align-items:flex-start;gap:10px;padding:13px 0;border-bottom:1px dashed #d9cfbd}.tx{flex:1;min-width:0}.mi .pr{white-space:nowrap;padding-top:2px}.qty{display:flex;flex-direction:row;align-items:center;gap:6px}.qty button{width:34px;height:34px;border-radius:50%;border:1px solid #0f6b6b;background:#fff;color:#0f6b6b;font-size:1.2rem;cursor:pointer}.qty .a{background:#0f6b6b;color:#fff}.qty i{font-style:normal;min-width:16px;text-align:center;font-size:.9rem}.qty .m,.qty i{display:none}.qty.on .m,.qty.on i{display:block}.cat h2{border-bottom:2px solid #d99a2b;padding-bottom:6px;display:inline-block}
+.panel{background:#fff;border:1px solid #e8e0d2;border-radius:16px;padding:18px}label{display:block;font-size:.85rem;color:#5d6b6b;margin:12px 0 4px;font-family:system-ui,sans-serif}
+input,select,textarea{width:100%;padding:12px;border-radius:10px;border:1px solid #e8e0d2;background:#fbf7f0;color:#1f2a2a;font-size:1rem}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.go{width:100%;margin-top:16px}
+footer{text-align:center;padding:28px 18px 130px;color:#5d6b6b;font-size:.86rem;border-top:1px solid #e8e0d2;font-family:system-ui,sans-serif}footer a{color:#0f6b6b;font-weight:700}footer p{margin:4px 0}
+#bar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0));z-index:30;display:flex;align-items:center;justify-content:space-between;background:#0f6b6b;color:#fff;border-radius:16px;padding:12px 16px;font-family:system-ui,sans-serif;font-weight:600;box-shadow:0 6px 20px rgba(0,0,0,.3)}#bar button{background:#d99a2b;color:#1b1405;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer}
+#wa{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom,0));z-index:25;width:54px;height:54px;border-radius:50%;background:#25d366;display:grid;place-items:center;font-size:1.7rem;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}body.cart #wa{bottom:calc(86px + env(safe-area-inset-bottom,0))}
+#sheet{display:none;position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.55);align-items:flex-end}#sheet.open{display:flex}#sheet .box{background:#fbf7f0;width:100%;max-height:88%;overflow:auto;border-radius:20px 20px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0))}
+.line{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #e8e0d2;font-family:system-ui,sans-serif;font-size:.95rem}.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem;margin-top:10px;font-family:system-ui,sans-serif}.close{float:right;background:none;border:0;font-size:1.6rem;cursor:pointer}
+</style>
+</head>
+<body>
+<header><a class="logo" href="index.html">Cavally</a><nav><a href="index.html">Accueil</a><a href="menu.html">Menu</a><a href="reservation.html" class="act">Réserver</a><a href="contact.html">Contact</a></nav></header>
+<section><h2>Réserver une table</h2><p class="sub">Votre demande arrive directement sur notre WhatsApp.</p><div class="panel"><label for="rn">Votre nom</label><input id="rn" placeholder="Ex. Aïcha"><div class="row"><div><label for="rd">Date</label><input id="rd" type="date"></div><div><label for="rh">Heure</label><input id="rh" type="time" value="19:00"></div></div><label for="rp">Nombre de personnes</label><select id="rp"></select><label for="rm">Précisions (anniversaire, terrasse…)</label><textarea id="rm" rows="2"></textarea><button class="btn wa go" onclick="reserve()">Envoyer la réservation sur WhatsApp</button></div></section>
+<footer><p>© Cavally · Abomey-Calavi, Bénin</p><p>Site de démonstration réalisé par <a href="https://adenx.netlify.app" target="_blank" rel="noopener">AdenX</a> · adenx.netlify.app</p><p>Menu et tarifs donnés à titre d’exemple.</p></footer><a id="wa" href="https://wa.me/2290199543065" aria-label="WhatsApp">💬</a>
+
+<script>
+var PHONE="2290199543065",cart={};
+function f(n){return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,"\u00a0")+"\u00a0F"}
+function tot(){var n=0,t=0;for(var k in cart){n+=cart[k].q;t+=cart[k].q*cart[k].p}return[n,t]}
+function upd(){var r=tot(),b=document.getElementById("bar");if(!b)return;b.style.display="flex";document.body.classList.add("cart");document.getElementById("barTxt").textContent=r[0]?(r[0]+" article"+(r[0]>1?"s":"")+" \u00b7 "+f(r[1])):"Ma commande (vide)"}
+document.addEventListener("click",function(e){var b=e.target.closest(".qty button");if(!b)return;var q=b.parentNode,id=q.dataset.id,d=b.classList.contains("a")?1:-1,n=(cart[id]?cart[id].q:0)+d;
+if(n<=0)delete cart[id];else cart[id]={n:q.dataset.n,p:+q.dataset.p,q:n};q.querySelector("i").textContent=n>0?n:0;q.classList.toggle("on",n>0);upd()});
+function openSheet(){var h="";if(!tot()[0])h='<p class="sub">Touchez + à côté d’un plat pour l’ajouter à votre commande.</p>';for(var k in cart)h+='<div class="line"><span>'+cart[k].q+' \u00d7 '+cart[k].n+'</span><span>'+f(cart[k].q*cart[k].p)+'</span></div>';document.getElementById("lines").innerHTML=h;document.getElementById("tot").textContent=f(tot()[1]);document.getElementById("sheet").classList.add("open")}
+function closeSheet(){document.getElementById("sheet").classList.remove("open")}
+function wa(t){window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(t),"_blank")}
+function order(){if(!tot()[0])return;var t="Bonjour Cavally, je souhaite commander :\n";for(var k in cart)t+="\u2022 "+cart[k].q+" \u00d7 "+cart[k].n+" ("+f(cart[k].q*cart[k].p)+")\n";t+="\nTotal : "+f(tot()[1])+"\nMode : "+document.getElementById("om").value;var a=document.getElementById("oa").value,n=document.getElementById("on").value;if(a)t+="\nAdresse / précision : "+a;if(n)t+="\nNom : "+n;wa(t)}
+function reserve(){var g=function(i){return document.getElementById(i).value};var t="Bonjour Cavally, je souhaite réserver une table.\nNom : "+(g("rn")||"\u2014")+"\nDate : "+(g("rd")||"\u2014")+"\nHeure : "+g("rh")+"\nPersonnes : "+g("rp");if(g("rm"))t+="\nPrécisions : "+g("rm");wa(t)}
+upd();
+(function(){var s=document.getElementById("rp");if(s){var h="";for(var i=1;i<=12;i++)h+="<option>"+i+"</option>";s.innerHTML=h;s.value="2";document.getElementById("rd").min=new Date().toISOString().slice(0,10)}})();
+</script>
+</body>
+</html>
